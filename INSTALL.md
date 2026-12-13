@@ -35,13 +35,13 @@ You can also look for information at:
 
 ## LICENSE AND COPYRIGHT
 
-Copyright (C) 2022-2023 Giuseppe Di Terlizzi
+Copyright (C) 2022-2026 Giuseppe Di Terlizzi
 
 This program is free software; you can redistribute it and/or modify it
-under the terms of the the Artistic License (2.0). You may obtain a
-copy of the full license at:
+under the terms of the Artistic License (2.0). You may obtain a copy of
+the full license at:
 
-http://www.perlfoundation.org/artistic_license_2_0
+https://perlfoundation.org/artistic-license-20.html
 
 Any use, modification, and distribution of the Standard or Modified
 Versions is governed by this Artistic License. By using, modifying or
