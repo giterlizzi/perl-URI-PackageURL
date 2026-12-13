@@ -205,8 +205,13 @@ TYPE: for ($components{type}) {
 
         if (/pypi/) {
 
-            # A PyPI package name must be lowercased and underscore "_" replaced with a dash "-".
-            $components{name} =~ s/_/-/g;
+            # Replace runs of consecutive dash '-', underscore '_', or dot '.' characters with a single dash '-'
+            $components{name} =~ s/[-_.]/-/g;
+
+            while ($components{name} =~ /--/) {
+                $components{name} =~ s/--/-/g;
+            }
+
             last TYPE;
         }
 
