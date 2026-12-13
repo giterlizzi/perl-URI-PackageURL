@@ -48,6 +48,7 @@ lib/URI/PackageURL/types/rpm-definition.json
 lib/URI/PackageURL/types/swid-definition.json
 lib/URI/PackageURL/types/swift-definition.json
 lib/URI/PackageURL/types/vcpkg-definition.json
+lib/URI/PackageURL/types/virtual-definition.json
 lib/URI/PackageURL/types/vscode-extension-definition.json
 lib/URI/PackageURL/types/yocto-definition.json
 lib/URI/PackageURL/Util.pm
