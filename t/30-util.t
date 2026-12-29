@@ -15,6 +15,20 @@ my @tests = (
         repository => 'https://metacpan.org/release/GDT/URI-PackageURL-2.01'
     },
     {
+        purl       => 'pkg:cpan/RRWO/Text-Minify-XS@v0.7.7#SECURITY.md',
+        download   => 'https://www.cpan.org/authors/id/R/RR/RRWO/Text-Minify-XS-v0.7.7.tar.gz',
+        repository => 'https://metacpan.org/release/RRWO/Text-Minify-XS-v0.7.7/source/SECURITY.md'
+    },
+    {
+        purl       => 'pkg:cpan/URI-PackageURL@2.01?author=GDT#docs/Perl%20%231.md',
+        download   => 'https://www.cpan.org/authors/id/G/GD/GDT/URI-PackageURL-2.01.tar.gz',
+        repository => 'https://metacpan.org/release/GDT/URI-PackageURL-2.01/source/docs/Perl%20%231.md'
+    },
+    {
+        purl       => 'pkg:cpan/URI-PackageURL#README.md',
+        repository => 'https://metacpan.org/dist/URI-PackageURL'
+    },
+    {
         purl       => 'pkg:github/package-url/purl-spec@40d01e26f9ae0af6b50a1309e6b089c14d6d2244',
         repository => 'https://github.com/package-url/purl-spec',
         download   => 'https://github.com/package-url/purl-spec/archive/40d01e26f9ae0af6b50a1309e6b089c14d6d2244.tar.gz',
