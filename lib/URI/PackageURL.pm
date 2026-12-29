@@ -301,9 +301,7 @@ sub to_string {
 
     # Subpath
     if (defined $self->subpath && length $self->subpath) {
-        my @subpath = map { _percent_encode($_) } grep { length $_ && $_ ne '.' && $_ ne '..' } split '/',
-            $self->subpath;
-        push @purl, ('#', join('/', @subpath));
+        push @purl, ('#', $self->_encoded_subpath);
     }
 
     return join '', @purl;
@@ -326,6 +324,14 @@ sub _component {
     }
 
     return $self->{components}->{$component};
+
+}
+
+sub _encoded_subpath {
+
+    my $subpath = shift->subpath // '';
+
+    return join '/', map { _percent_encode($_) } grep { length $_ && $_ ne '.' && $_ ne '..' } split '/', $subpath;
 
 }
 

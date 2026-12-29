@@ -166,6 +166,9 @@ sub _to_cpan_urls {
         if ($author) {
             $urls->{download}   = "$download_base_url/$author_a/$author_au/$author/$name-$version.$file_ext";
             $urls->{repository} = "https://metacpan.org/release/$author/$name-$version";
+
+            my $subpath = $purl->_encoded_subpath;
+            $urls->{repository} .= "/source/$subpath" if length $subpath;
         }
 
         if ($distpath && !$distdir) {
@@ -525,6 +528,9 @@ C<cpan>, C<docker>, C<gem>, C<github>, C<gitlab>, C<luarocks>, C<maven>, C<npm>,
   #   'repository' => 'https://metacpan.org/release/GDT/URI-PackageURL-2.25',
   #   'download'   => 'https://www.cpan.org/authors/id/G/GD/GDT/URI-PackageURL-2.25.tar.gz'
   # };
+
+For a CPAN release with an author and version, a subpath links to the file
+in the MetaCPAN source browser. The download URL still points to the archive.
 
 
 =head1 SUPPORT
