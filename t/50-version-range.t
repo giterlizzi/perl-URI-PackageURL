@@ -114,6 +114,24 @@ subtest "VERS: version \"0\" and empty version" => sub {
 
 };
 
+subtest "VERS: separators" => sub {
+
+    for my $input (" >=1.0.0 | <2.0.0 ", "||>=1.0.0|<2.0.0||") {
+        is(decode_vers("vers:semver/$input")->to_string, 'vers:semver/>=1.0.0|<2.0.0', $input);
+    }
+
+    is(decode_vers('vers:generic/1.0/2.0')->to_string, 'vers:generic/1.0/2.0', 'slash in version');
+    is(decode_vers('vers:generic/1 2')->to_string, 'vers:generic/1%202', 'space in version');
+    is(decode_vers('vers:generic/1%202')->to_string, 'vers:generic/1%202', 'encoded space');
+
+    eval { decode_vers('vers:semver/>=1.0.0||<2.0.0') };
+    like("$@", qr/empty version/, 'empty constraint between pipes');
+
+    eval { decode_vers('vers:generic/ || ') };
+    like("$@", qr/Malformed/, 'empty constraints');
+
+};
+
 subtest "VERS: tainted input" => sub {
 
     # %ENV is tainted under -T

@@ -94,6 +94,9 @@ sub from_string {
 
     utf8::encode($string);
 
+    # Ignore tabs and newlines for compatibility with earlier releases.
+    $string =~ s/[\n\t]+//g;
+
     unless (is_vers($string)) {
         Carp::croak 'Malformed Version Range string';
     }
@@ -104,13 +107,10 @@ sub from_string {
 
     my %params = ();
 
-    # - Remove all spaces and tabs.
     # - Start from left, and split once on colon ":".
     # - The left hand side is the URI-scheme that must be lowercase.
     #       Tools must validate that the URI-scheme value is vers.
     # - The right hand side is the specifier.
-
-    $string =~ s/(\n|\t)+//g;
 
     my @s1 = split(':', $string, 2);
 
@@ -120,19 +120,15 @@ sub from_string {
     # - The right hand side is a list of one or more constraints. Tools must validate
     #   that this constraints string is not empty ignoring spaces.
 
-    my @s2 = split('/', $s1[1]);
+    my @s2 = split('/', $s1[1], 2);
     $params{scheme} = lc $s2[0];
 
-    # - If the constraints string is equal to "", the ``<version-constraint>``
-    #   is "". Parsing is done and no further processing is needed for this vers.
-    #   A tool should report an error if there are extra characters beyond "*".
-    # - Strip leading and trailing pipes "|" from the constraints string.
-    # - Split the constraints on pipe "|". The result is a list of <version-constraint>.
-    #   Consecutive pipes must be treated as one and leading and trailing pipes ignored.
+    # For compatibility, tolerate spaces around separators and pipes at either end.
+    # Preserve spaces in versions and reject empty constraints between pipes.
+    $s2[1] =~ s/^[ |]+|[ |]+$//g;
+    Carp::croak 'Malformed Version Range string' unless length $s2[1];
 
-    $s2[1] =~ s/(^\|)|(\|$)//g;
-
-    my @s3 = split(/\|/, $s2[1]);
+    my @s3 = split(/ *\| */, $s2[1]);
     $params{constraints} = [];
 
     # - For each <version-constraint>:
